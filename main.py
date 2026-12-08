@@ -33,11 +33,14 @@ def main() -> int:
         return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.txt")
-
-    with open(target, "w", encoding="utf-8") as handle:
-        handle.write(ADVICE)
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        target = os.path.join(out_dir, "entry.txt")
+        with open(target, "w", encoding="utf-8") as handle:
+            handle.write(ADVICE)
+    except OSError as exc:
+        print(f"error: cannot write entry.txt in {out_dir}: {exc}", file=sys.stderr)
+        return 1
 
     with open(target, "r", encoding="utf-8") as handle:
         saved = handle.read()
